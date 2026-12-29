@@ -38,4 +38,14 @@ public class NegocioMejorado {
 		}
 	}
 	
+	public Maquina recuperarMaquina(String codigo) {
+		for(int i=0;i<maquinas.size();i++) {
+			Maquina maqui1=maquinas.get(i);
+			if(maqui1.getCodigo().equals(codigo)) {
+				return maqui1;
+			}
+		}
+		return null; 	
+	}
+	
 }
