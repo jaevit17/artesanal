@@ -25,4 +25,10 @@ public class NegocioMejorado {
 		return "M-"+numAleatorio;
 	}
 	
+	public void agregarMaquina(String nombre,String descripcion,double precioPorMl) {
+		String codigo=generarCodigo();
+		Maquina maquina=new Maquina(nombre,descripcion,codigo,precioPorMl);
+		maquinas.add(maquina);
+	}
+	
 }
