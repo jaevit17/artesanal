@@ -31,4 +31,11 @@ public class NegocioMejorado {
 		maquinas.add(maquina);
 	}
 	
+	public void cargarMaquinas() {
+		for( int i=0;i<maquinas.size();i++) {
+			Maquina maqui1=maquinas.get(i);
+			maqui1.llenarMaquina();
+		}
+	}
+	
 }
