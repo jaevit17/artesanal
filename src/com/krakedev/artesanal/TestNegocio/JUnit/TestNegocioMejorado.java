@@ -33,5 +33,30 @@ public class TestNegocioMejorado {
 	    assertEquals(codigo, maquiRecuperada.getCodigo());
 	}
 	
+	@Test
+	public void testAgregarMaquina() {
+	    NegocioMejorado nego = new NegocioMejorado();
+
+	    // Llenamos la lista con todos los códigos posibles
+	    for (int i = 0; i <= 100; i++) {
+	        Maquina maquina = new Maquina("JAEVIT", "super fria", "M-" + i, 0.02);
+	        nego.getMaquinas().add(maquina);
+	    }
+
+	    // Cualquier código generado ya estará registrado
+	    boolean resultado = nego.agregarMaquina("JAEVIT", "super fria", 0.02);
+
+	    assertFalse(resultado);
+	}
+	@Test
+	public void testAgregarMaquinaNueva() {
+	    NegocioMejorado nego = new NegocioMejorado();
+
+	    boolean resultado = nego.agregarMaquina("JAEVIT", "super fria", 0.02);
+
+	    assertTrue(resultado);
+	    assertEquals(1, nego.getMaquinas().size());
+	}
+	
 	
 }
