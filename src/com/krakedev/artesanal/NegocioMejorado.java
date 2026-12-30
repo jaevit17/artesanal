@@ -72,4 +72,14 @@ public class NegocioMejorado {
 		return null;
 	}
 	
+	public Cliente buscarClientePorCodigo(int codigo) {
+		for(int i=0;i<clientes.size();i++) {
+			Cliente c1=clientes.get(i);
+			if(c1.getCodigo()==(codigo)) {
+				return c1
+			}
+		}
+		return null;
+	}
+	
 }
