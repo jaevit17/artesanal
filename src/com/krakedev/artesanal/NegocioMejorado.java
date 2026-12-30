@@ -19,7 +19,6 @@ public class NegocioMejorado {
 	public void setMaquinas(ArrayList<Maquina> maquinas) {
 		this.maquinas = maquinas;
 	}
-	
 	//--------------------METODOS
 	public String generarCodigo() {
 		int numAleatorio=(int) (Math.random()*101);
