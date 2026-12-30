@@ -76,10 +76,16 @@ public class NegocioMejorado {
 		for(int i=0;i<clientes.size();i++) {
 			Cliente c1=clientes.get(i);
 			if(c1.getCodigo()==(codigo)) {
-				return c1
+				return c1;
 			}
 		}
 		return null;
+	}
+	//-------------METODOS CONSUMO
+	public void consumirCerveza(int codigoCliente,String codigoMaquina, double cantidadMl) {
+		Maquina m1=recuperarMaquina(codigoMaquina);
+		buscarClientePorCodigo(codigoCliente);
+		double precio=m1.servirCerveza(cantidadMl);
 	}
 	
 }
