@@ -87,6 +87,26 @@ public class TestNegocioMejorado {
 	    assertNotNull(cliente);
 	    assertEquals(10.0, cliente.getTotalConsumido(), 0.001);
 	    assertEquals(9300.0, maqui.getCantidadActual(), 0.001);
+	}
+	
+	@Test
+	public void testConsultarValorVendido() {
+
+	    NegocioMejorado nego = new NegocioMejorado();
+
+	    // REGISTRAR CLIENTES
+	    nego.registrarCliente("Juan", "1723456789");
+	    nego.registrarCliente("Pedro", "1723456780");
+
+	    // REGISTRAR CONSUMOS
+	    Cliente c1 = nego.buscarClientePorCodigo(100);
+	    Cliente c2 = nego.buscarClientePorCodigo(101);
+
+	    nego.registrarConsumo(c1, 10);
+	    nego.registrarConsumo(c2, 15);
+
+	    // COMPROBACION
+	    assertEquals(25.0, nego.consultarValorVendido(), 0.001);
 
 	}
 	

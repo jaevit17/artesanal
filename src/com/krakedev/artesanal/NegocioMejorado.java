@@ -92,4 +92,13 @@ public class NegocioMejorado {
 		registrarConsumo(c1,precio);
 	}
 	
+	public double consultarValorVendido() {
+		double total=0;
+		for(int i=0;i<clientes.size();i++) {
+			Cliente c1=clientes.get(i);
+			total=total+c1.getTotalConsumido();
+		}
+		return total;
+	}
+	
 }
