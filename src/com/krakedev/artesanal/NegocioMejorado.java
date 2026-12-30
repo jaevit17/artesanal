@@ -62,4 +62,14 @@ public class NegocioMejorado {
 		clientes.add(c);
 	}
 	
+	public Cliente buscarClientePorCedula(String cedula) {
+		for(int i=0;i<clientes.size();i++) {
+			Cliente c1=clientes.get(i);
+			if(c1.getCedula().equals(cedula)) {
+				return c1;
+			}
+		}
+		return null;
+	}
+	
 }
