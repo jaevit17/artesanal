@@ -82,10 +82,15 @@ public class NegocioMejorado {
 		return null;
 	}
 	//-------------METODOS CONSUMO
+	public void registrarConsumo(Cliente cliente,double precio) {
+		cliente.setTotalConsumido(cliente.getTotalConsumido()+precio);
+	}
+	
 	public void consumirCerveza(int codigoCliente,String codigoMaquina, double cantidadMl) {
 		Maquina m1=recuperarMaquina(codigoMaquina);
-		buscarClientePorCodigo(codigoCliente);
+		Cliente c1=buscarClientePorCodigo(codigoCliente);
 		double precio=m1.servirCerveza(cantidadMl);
+		registrarConsumo(c1,precio);
 	}
 	
 }
