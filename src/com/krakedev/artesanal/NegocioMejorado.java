@@ -4,7 +4,8 @@ import java.util.ArrayList;
 
 public class NegocioMejorado {
 	ArrayList<Maquina> maquinas;
-	
+	private ArrayList<Cliente> clientes;
+	private int ultimoCodigo=100;
 	//--------------------CONSTRUCTOR
 	public NegocioMejorado() {
 		maquinas= new ArrayList<Maquina>();
@@ -52,6 +53,13 @@ public class NegocioMejorado {
 			}
 		}
 		return null; 	
+	}
+	//------------METODOS CLIENTE
+	public void registrarCliente(String nombre,String cedula) {
+		Cliente c=new Cliente(nombre,cedula);
+		c.setCodigo(ultimoCodigo);
+		ultimoCodigo++;
+		clientes.add(c);
 	}
 	
 }
